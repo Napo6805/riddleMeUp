@@ -212,7 +212,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            padding: calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+            padding: calc(14px + env(safe-area-inset-top)) 16px calc(74px + env(safe-area-inset-bottom));
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.45s ease-in-out;
@@ -348,7 +348,7 @@
             position: relative;
             width: min(82vw, 370px);
             height: clamp(68px, 9.6dvh, 88px);
-            margin-top: clamp(-24px, -2.8dvh, -14px);
+            margin-top: clamp(-58px, -6.8dvh, -38px);
             border-radius: 999px;
             border: 4px solid #fff;
             background: linear-gradient(180deg, #1b88f5 0%, #0b5ec9 55%, #063d93 100%);
@@ -409,7 +409,7 @@
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
-            margin-top: clamp(18px, 3dvh, 30px);
+            margin-top: clamp(14px, 2.2dvh, 22px);
             padding: 0 4px;
         }
 
@@ -458,6 +458,7 @@
         }
 
         @media (max-height: 680px) {
+            .riddlemeup-play-layer { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
             .riddlemeup-play-center { margin-top: 10px; }
             .riddlemeup-play-center .riddlemeup-title-img { width: min(82vw, 350px); }
             .riddlemeup-play-center .riddlemeup-boy-img {
@@ -466,10 +467,10 @@
             }
             .riddlemeup-play-btn {
                 height: 60px;
-                margin-top: -14px;
+                margin-top: -36px;
                 font-size: 1.85rem;
             }
-            .riddlemeup-bottom-nav { margin-top: 14px; }
+            .riddlemeup-bottom-nav { margin-top: 12px; }
             .riddlemeup-nav-icon { width: 52px; height: 52px; }
             .riddlemeup-nav-label { font-size: 0.88rem; }
             .riddlemeup-nav-divider { height: 68px; }
