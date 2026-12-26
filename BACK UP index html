@@ -211,8 +211,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+            justify-content: flex-start;
+            padding: calc(14px + env(safe-area-inset-top)) 16px calc(74px + env(safe-area-inset-bottom));
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.45s ease-in-out;
@@ -235,47 +235,59 @@
         }
 
         .riddlemeup-coin-pill {
+            position: relative;
             display: flex;
             align-items: center;
-            background: rgba(255, 255, 255, 0.88);
-            border: 2px solid #9fd4ff;
+            background: linear-gradient(180deg, #ffffff 0%, #e7f4ff 100%);
+            border: 3px solid #9fd4ff;
             border-radius: 999px;
-            padding: 3px 6px 3px 3px;
-            gap: 8px;
-            box-shadow: 0 4px 10px rgba(11, 66, 125, 0.16);
+            height: 44px;
+            padding: 0 5px 0 42px;
+            gap: 10px;
+            margin-left: 8px;
+            box-shadow:
+                0 5px 12px rgba(11, 66, 125, 0.2),
+                inset 0 2px 3px rgba(255, 255, 255, 0.9);
         }
 
         .riddlemeup-coin-icon {
-            width: 34px;
-            height: 34px;
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
             object-fit: contain;
             display: block;
-            flex-shrink: 0;
+            filter: drop-shadow(0 3px 5px rgba(11, 60, 125, 0.24));
         }
 
         .riddlemeup-coin-amount {
             color: #0b3c7d;
-            font-size: 1.15rem;
+            font-size: 1.4rem;
             font-weight: 900;
-            min-width: 36px;
+            min-width: 42px;
             text-align: center;
+            line-height: 1;
         }
 
         .riddlemeup-coin-plus-btn {
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             border-radius: 50%;
-            border: 2px solid #76c8ff;
-            background: linear-gradient(180deg, #1f87ec 0%, #074fa8 100%);
+            border: 2px solid #8bd0ff;
+            background: linear-gradient(180deg, #2591f7 0%, #064aa2 100%);
             color: #fff;
-            font-size: 1.25rem;
+            font-size: 1.45rem;
             font-weight: 900;
             line-height: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35);
+            box-shadow:
+                0 2px 5px rgba(6, 56, 120, 0.28),
+                inset 0 2px 3px rgba(255, 255, 255, 0.42);
             transition: transform 0.12s ease;
         }
 
@@ -314,40 +326,49 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            flex: 1;
+            justify-content: flex-start;
+            margin-top: clamp(14px, 3dvh, 28px);
+        }
+
+        .riddlemeup-play-center .riddlemeup-title-img {
+            width: min(92vw, 450px);
+            position: relative;
+            z-index: 2;
         }
 
         .riddlemeup-play-center .riddlemeup-boy-img {
-            margin-top: clamp(2px, 1dvh, 8px);
-            max-height: 36dvh;
+            width: min(92vw, 430px);
+            max-height: 45dvh;
+            margin-top: clamp(-14px, -1.8dvh, -6px);
+            position: relative;
+            z-index: 1;
         }
 
         .riddlemeup-play-btn {
             position: relative;
-            width: min(80vw, 340px);
-            height: clamp(62px, 8.8dvh, 78px);
-            margin-top: -12px;
+            width: min(82vw, 370px);
+            height: clamp(68px, 9.6dvh, 88px);
+            margin-top: clamp(-58px, -6.8dvh, -38px);
             border-radius: 999px;
-            border: 3px solid #fff;
+            border: 4px solid #fff;
             background: linear-gradient(180deg, #1b88f5 0%, #0b5ec9 55%, #063d93 100%);
             color: #fff;
-            font-size: clamp(1.75rem, 5.2vw, 2.45rem);
+            font-size: clamp(2rem, 6.2vw, 2.85rem);
             font-weight: 900;
             letter-spacing: 0.03em;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
+            gap: 16px;
             box-shadow:
-                0 8px 18px rgba(7, 56, 122, 0.34),
+                0 10px 22px rgba(7, 56, 122, 0.36),
                 0 0 0 2px #58b8ff,
-                inset 0 4px 6px rgba(255, 255, 255, 0.38),
-                inset 0 -5px 8px rgba(0, 28, 92, 0.35);
+                inset 0 4px 6px rgba(255, 255, 255, 0.42),
+                inset 0 -5px 8px rgba(0, 28, 92, 0.38);
             cursor: pointer;
             transition: transform 0.12s ease, filter 0.12s ease;
             overflow: hidden;
-            z-index: 2;
+            z-index: 3;
         }
 
         .riddlemeup-play-btn::after {
@@ -358,17 +379,17 @@
             width: 80%;
             height: 40%;
             border-radius: 999px;
-            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
             pointer-events: none;
         }
 
         .riddlemeup-play-btn svg {
-            width: clamp(26px, 4vw, 34px);
-            height: clamp(26px, 4vw, 34px);
+            width: clamp(30px, 5vw, 40px);
+            height: clamp(30px, 5vw, 40px);
             fill: #fff;
             flex-shrink: 0;
             z-index: 1;
-            filter: drop-shadow(0 2px 3px rgba(0, 35, 90, 0.22));
+            filter: drop-shadow(0 2px 3px rgba(0, 35, 90, 0.24));
         }
 
         .riddlemeup-play-btn span {
@@ -384,11 +405,12 @@
         /* BOTTOM NAV MENU */
         .riddlemeup-bottom-nav {
             width: 100%;
-            max-width: 460px;
+            max-width: 480px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
-            padding: 8px 4px 2px;
+            margin-top: clamp(14px, 2.2dvh, 22px);
+            padding: 0 4px;
         }
 
         .riddlemeup-nav-item {
@@ -398,10 +420,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 6px;
+            justify-content: flex-start;
+            gap: 8px;
             cursor: pointer;
-            padding: 4px 6px;
+            padding: 2px 6px;
             transition: transform 0.12s ease;
         }
 
@@ -410,35 +432,48 @@
         }
 
         .riddlemeup-nav-icon {
-            width: clamp(46px, 12vw, 60px);
-            height: clamp(46px, 12vw, 60px);
+            width: clamp(60px, 16vw, 76px);
+            height: clamp(60px, 16vw, 76px);
             object-fit: contain;
             display: block;
-            filter: drop-shadow(0 3px 6px rgba(11, 60, 125, 0.18));
+            filter: drop-shadow(0 4px 8px rgba(11, 60, 125, 0.2));
         }
 
         .riddlemeup-nav-label {
             color: #0b3c7d;
-            font-size: clamp(0.8rem, 2.8vw, 0.98rem);
+            font-size: clamp(0.95rem, 3.6vw, 1.18rem);
             font-weight: 900;
-            line-height: 1.15;
+            line-height: 1.12;
             text-align: center;
         }
 
         .riddlemeup-nav-divider {
-            width: 2px;
-            height: 62px;
+            width: 3px;
+            height: clamp(78px, 10dvh, 96px);
+            margin-top: 8px;
             background: #2cb5ff;
             border-radius: 999px;
-            opacity: 0.75;
+            opacity: 0.85;
             flex-shrink: 0;
         }
 
-        @media (max-height: 650px) {
-            .riddlemeup-title-img { width: min(76vw, 340px); }
-            .riddlemeup-play-center .riddlemeup-boy-img { max-height: 30dvh; }
-            .riddlemeup-play-btn { height: 56px; margin-top: -8px; }
-            .riddlemeup-nav-icon { width: 42px; height: 42px; }
+        @media (max-height: 680px) {
+            .riddlemeup-play-layer { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+            .riddlemeup-play-center { margin-top: 10px; }
+            .riddlemeup-play-center .riddlemeup-title-img { width: min(82vw, 350px); }
+            .riddlemeup-play-center .riddlemeup-boy-img {
+                width: min(80vw, 330px);
+                max-height: 36dvh;
+            }
+            .riddlemeup-play-btn {
+                height: 60px;
+                margin-top: -36px;
+                font-size: 1.85rem;
+            }
+            .riddlemeup-bottom-nav { margin-top: 12px; }
+            .riddlemeup-nav-icon { width: 52px; height: 52px; }
+            .riddlemeup-nav-label { font-size: 0.88rem; }
+            .riddlemeup-nav-divider { height: 68px; }
         }
     </style>
 </head>
