@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>riddleMeUp - Napo Studios</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background: #000;
+            font-family: "Trebuchet MS", "Nunito", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            position: fixed;
+            touch-action: none;
+        }
+
+        .riddlemeup-screen-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #000;
+        }
+
+        /* BACKGROUND IMAGE */
+        .riddlemeup-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 0.45s ease-in-out;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .riddlemeup-bg.is-active {
+            opacity: 1;
+        }
+
+        /* 1. LOGO SCREEN */
+        .riddlemeup-logo-screen {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease-in-out;
+            z-index: 2;
+        }
+
+        .riddlemeup-logo-screen.is-active {
+            opacity: 1;
+        }
+
+        .riddlemeup-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* SHARED CONTENT IMAGES (TITLE & BOY) */
+        .riddlemeup-title-img {
+            width: min(88vw, 440px);
+            height: auto;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 4px 10px rgba(7, 81, 164, 0.14));
+        }
+
+        .riddlemeup-boy-img {
+            width: min(74vw, 350px);
+            height: auto;
+            max-height: 44dvh;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 6px 14px rgba(10, 66, 130, 0.12));
+        }
+
+        /* 2. LOADING SCREEN */
+        .riddlemeup-loading-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px 32px;
+            gap: clamp(8px, 2dvh, 20px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease-in-out;
+            z-index: 3;
+        }
+
+        .riddlemeup-loading-layer.is-active {
+            opacity: 1;
+        }
+
+        .riddlemeup-loading-controls {
+            width: min(84vw, 420px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: clamp(4px, 1.5dvh, 14px);
+        }
+
+        .riddlemeup-progress-track {
+            width: 100%;
+            height: clamp(28px, 4.2dvh, 38px);
+            padding: 3px;
+            background: #e5eef8;
+            border: 3px solid #2b79d6;
+            border-radius: 999px;
+            overflow: hidden;
+            box-shadow:
+                inset 0 2px 6px rgba(0, 42, 99, 0.18),
+                0 4px 10px rgba(11, 66, 125, 0.18);
+        }
+
+        .riddlemeup-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 999px;
+            background: repeating-linear-gradient(
+                -55deg,
+                #0b76e8,
+                #0b76e8 14px,
+                #2693ff 14px,
+                #2693ff 28px
+            );
+            box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.35);
+            transition: width 0.08s linear;
+        }
+
+        .riddlemeup-loading-text {
+            margin-top: clamp(10px, 1.8dvh, 16px);
+            color: #0b3c7d;
+            font-size: clamp(1.35rem, 4.2vw, 2rem);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+            text-shadow: 0 2px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        .riddlemeup-loading-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .riddlemeup-loading-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #5cb8ff;
+            animation: riddlemeupDotPulse 1.2s infinite ease-in-out;
+        }
+
+        .riddlemeup-loading-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .riddlemeup-loading-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes riddlemeupDotPulse {
+            0%, 100% {
+                background: #5cb8ff;
+                transform: scale(1);
+            }
+            50% {
+                background: #0b3c7d;
+                transform: scale(1.22);
+            }
+        }
+
+        /* 3. PLAY SCREEN */
+        .riddlemeup-play-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease-in-out;
+            z-index: 4;
+        }
+
+        .riddlemeup-play-layer.is-active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* TOP BAR */
+        .riddlemeup-topbar {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .riddlemeup-coin-pill {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.88);
+            border: 2px solid #9fd4ff;
+            border-radius: 999px;
+            padding: 3px 6px 3px 3px;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(11, 66, 125, 0.16);
+        }
+
+        .riddlemeup-coin-icon {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .riddlemeup-coin-amount {
+            color: #0b3c7d;
+            font-size: 1.15rem;
+            font-weight: 900;
+            min-width: 36px;
+            text-align: center;
+        }
+
+        .riddlemeup-coin-plus-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #76c8ff;
+            background: linear-gradient(180deg, #1f87ec 0%, #074fa8 100%);
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 900;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35);
+            transition: transform 0.12s ease;
+        }
+
+        .riddlemeup-coin-plus-btn:active {
+            transform: scale(0.9);
+        }
+
+        .riddlemeup-settings-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #9fd4ff;
+            background: rgba(255, 255, 255, 0.88);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(11, 66, 125, 0.16);
+            transition: transform 0.12s ease;
+        }
+
+        .riddlemeup-settings-btn svg {
+            width: 26px;
+            height: 26px;
+            fill: #0b3c7d;
+        }
+
+        .riddlemeup-settings-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* CENTER STAGE */
+        .riddlemeup-play-center {
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .riddlemeup-play-center .riddlemeup-boy-img {
+            margin-top: clamp(2px, 1dvh, 8px);
+            max-height: 36dvh;
+        }
+
+        .riddlemeup-play-btn {
+            position: relative;
+            width: min(80vw, 340px);
+            height: clamp(62px, 8.8dvh, 78px);
+            margin-top: -12px;
+            border-radius: 999px;
+            border: 3px solid #fff;
+            background: linear-gradient(180deg, #1b88f5 0%, #0b5ec9 55%, #063d93 100%);
+            color: #fff;
+            font-size: clamp(1.75rem, 5.2vw, 2.45rem);
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            box-shadow:
+                0 8px 18px rgba(7, 56, 122, 0.34),
+                0 0 0 2px #58b8ff,
+                inset 0 4px 6px rgba(255, 255, 255, 0.38),
+                inset 0 -5px 8px rgba(0, 28, 92, 0.35);
+            cursor: pointer;
+            transition: transform 0.12s ease, filter 0.12s ease;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .riddlemeup-play-btn::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 10%;
+            width: 80%;
+            height: 40%;
+            border-radius: 999px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        .riddlemeup-play-btn svg {
+            width: clamp(26px, 4vw, 34px);
+            height: clamp(26px, 4vw, 34px);
+            fill: #fff;
+            flex-shrink: 0;
+            z-index: 1;
+            filter: drop-shadow(0 2px 3px rgba(0, 35, 90, 0.22));
+        }
+
+        .riddlemeup-play-btn span {
+            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0, 35, 90, 0.28);
+        }
+
+        .riddlemeup-play-btn:active {
+            transform: scale(0.94);
+            filter: brightness(0.96);
+        }
+
+        /* BOTTOM NAV MENU */
+        .riddlemeup-bottom-nav {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 4px 2px;
+        }
+
+        .riddlemeup-nav-item {
+            flex: 1;
+            background: transparent;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 4px 6px;
+            transition: transform 0.12s ease;
+        }
+
+        .riddlemeup-nav-item:active {
+            transform: scale(0.92);
+        }
+
+        .riddlemeup-nav-icon {
+            width: clamp(46px, 12vw, 60px);
+            height: clamp(46px, 12vw, 60px);
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 3px 6px rgba(11, 60, 125, 0.18));
+        }
+
+        .riddlemeup-nav-label {
+            color: #0b3c7d;
+            font-size: clamp(0.8rem, 2.8vw, 0.98rem);
+            font-weight: 900;
+            line-height: 1.15;
+            text-align: center;
+        }
+
+        .riddlemeup-nav-divider {
+            width: 2px;
+            height: 62px;
+            background: #2cb5ff;
+            border-radius: 999px;
+            opacity: 0.75;
+            flex-shrink: 0;
+        }
+
+        @media (max-height: 650px) {
+            .riddlemeup-title-img { width: min(76vw, 340px); }
+            .riddlemeup-play-center .riddlemeup-boy-img { max-height: 30dvh; }
+            .riddlemeup-play-btn { height: 56px; margin-top: -8px; }
+            .riddlemeup-nav-icon { width: 42px; height: 42px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="riddlemeup-screen-container" id="riddleMeUpContainer">
+        <!-- 1. LOGO WEBP SCREEN -->
+        <div class="riddlemeup-logo-screen is-active" id="riddleMeUpLogoScreen">
+            <img src="./assets/logo.webp" alt="Napo Studios Logo" class="riddlemeup-logo-img" id="riddleMeUpLogoImg">
+        </div>
+
+        <!-- BACKGROUND IMAGE -->
+        <img src="./assets/background.webp" alt="riddleMeUp Background" class="riddlemeup-bg" id="riddleMeUpBgImg">
+
+        <!-- 2. LOADING SCREEN -->
+        <div class="riddlemeup-loading-layer" id="riddleMeUpLoadingLayer">
+            <img src="./assets/title.webp" alt="RiddleMeUp" class="riddlemeup-title-img">
+            <img src="./assets/boy.webp" alt="Thinking Boy" class="riddlemeup-boy-img">
+
+            <div class="riddlemeup-loading-controls">
+                <div class="riddlemeup-progress-track">
+                    <div class="riddlemeup-progress-fill" id="riddleMeUpProgressFill"></div>
+                </div>
+                <div class="riddlemeup-loading-text">Loading...</div>
+                <div class="riddlemeup-loading-dots" aria-hidden="true">
+                    <span class="riddlemeup-loading-dot"></span>
+                    <span class="riddlemeup-loading-dot"></span>
+                    <span class="riddlemeup-loading-dot"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PLAY SCREEN -->
+        <div class="riddlemeup-play-layer" id="riddleMeUpPlayLayer">
+            <!-- Top Bar: Coins + Settings -->
+            <div class="riddlemeup-topbar">
+                <div class="riddlemeup-coin-pill">
+                    <img src="./assets/coin.webp" alt="Coins" class="riddlemeup-coin-icon">
+                    <span class="riddlemeup-coin-amount" id="riddleMeUpCoinAmount">125</span>
+                    <button type="button" class="riddlemeup-coin-plus-btn" id="riddleMeUpAddCoinsBtn" aria-label="Add coins">+</button>
+                </div>
+
+                <button type="button" class="riddlemeup-settings-btn" id="riddleMeUpSettingsBtn" aria-label="Settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.14 7.14 0 0 0-1.62-.94l-.36-2.54A.5.5 0 0 0 13.92 2h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.7 8.48a.5.5 0 0 0 .12.64l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94L2.82 14.52a.5.5 0 0 0-.12.64l1.92 3.32c.13.22.39.31.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.05.24.25.42.49.42h3.84c.24 0 .44-.18.49-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.09.47 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2Z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Center: Title, Boy, Play Button -->
+            <div class="riddlemeup-play-center">
+                <img src="./assets/title.webp" alt="RiddleMeUp" class="riddlemeup-title-img">
+                <img src="./assets/boy.webp" alt="Thinking Boy" class="riddlemeup-boy-img">
+
+                <button type="button" class="riddlemeup-play-btn" id="riddleMeUpPlayBtn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 4.5c0-.8.9-1.3 1.6-.9l12 7.5a1.1 1.1 0 0 1 0 1.8l-12 7.5c-.7.4-1.6-.1-1.6-.9v-15Z"/>
+                    </svg>
+                    <span>Play</span>
+                </button>
+            </div>
+
+            <!-- Bottom Navigation -->
+            <div class="riddlemeup-bottom-nav">
+                <button type="button" class="riddlemeup-nav-item" id="riddleMeUpDailyBtn">
+                    <img src="./assets/calendar.webp" alt="Daily Challenge" class="riddlemeup-nav-icon">
+                    <span class="riddlemeup-nav-label">Daily<br>Challenge</span>
+                </button>
+
+                <div class="riddlemeup-nav-divider" aria-hidden="true"></div>
+
+                <button type="button" class="riddlemeup-nav-item" id="riddleMeUpJourneyBtn">
+                    <img src="./assets/compass.webp" alt="Riddle Journey" class="riddlemeup-nav-icon">
+                    <span class="riddlemeup-nav-label">Riddle<br>Journey</span>
+                </button>
+
+                <div class="riddlemeup-nav-divider" aria-hidden="true"></div>
+
+                <button type="button" class="riddlemeup-nav-item" id="riddleMeUpShopBtn">
+                    <img src="./assets/shop.webp" alt="Shop" class="riddlemeup-nav-icon">
+                    <span class="riddlemeup-nav-label">Shop</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./game-menu.js"></script>
+</body>
+</html>
