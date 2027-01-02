@@ -306,26 +306,30 @@
             width: clamp(46px, 6vw, 60px);
             height: clamp(46px, 6vw, 60px);
             border-radius: 50%;
-            border: 2px solid #a8e4ff;
-            background: radial-gradient(circle at 35% 25%, #37bcff 0%, #0977e0 58%, #024ca3 100%);
+            border: 3px solid #9be2ff;
+            background: linear-gradient(180deg, #1ca6ff 0%, #0673e2 56%, #0045a8 100%);
             color: #fff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             box-shadow:
-                0 4px 12px rgba(0, 38, 92, 0.32),
-                inset 0 2px 5px rgba(255, 255, 255, 0.58),
-                inset 0 -3px 6px rgba(0, 35, 90, 0.35);
+                0 0 0 1.5px #054496,
+                0 4px 10px rgba(0, 32, 84, 0.38),
+                inset 0 -3px 6px rgba(0, 26, 78, 0.45);
             cursor: pointer;
+            overflow: hidden;
             transition: transform 0.12s ease, filter 0.12s ease;
         }
 
-        .idiomquest-settings-btn::after {
+        .idiomquest-settings-btn::before {
             content: "";
             position: absolute;
-            inset: 3px;
-            border: 1.5px solid rgba(255, 255, 255, 0.45);
-            border-radius: 50%;
+            top: 3px;
+            left: 12%;
+            width: 76%;
+            height: 40%;
+            border-radius: 50% 50% 45% 45%;
+            background: linear-gradient(180deg, rgba(168, 232, 255, 0.55) 0%, rgba(168, 232, 255, 0) 100%);
             pointer-events: none;
         }
 
@@ -337,10 +341,10 @@
         .idiomquest-settings-btn svg {
             position: relative;
             z-index: 1;
-            width: 62%;
-            height: 62%;
-            fill: #fff;
-            filter: drop-shadow(0 2px 2px rgba(0, 38, 92, 0.45));
+            width: 60%;
+            height: 60%;
+            fill: #f4f9ff;
+            filter: drop-shadow(0 2px 1.5px rgba(0, 28, 76, 0.5));
         }
 
         /* GAME TITLE */
@@ -597,7 +601,8 @@
 
                 <button type="button" class="idiomquest-settings-btn" id="idiomQuestSettingsBtn" aria-label="Settings">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l2.01-1.58ZM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6Z"/>
+                        <path d="M10.325 2.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065Z" transform="translate(0 1.8)"/>
+                        <circle cx="12" cy="12" r="3.4" fill="#0668d4"/>
                     </svg>
                 </button>
             </div>
