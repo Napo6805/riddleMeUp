@@ -34,7 +34,7 @@ function lockIdiomQuestPortrait() {
 function updateIdiomQuestCoins() {
     const coinEl = document.getElementById('idiomQuestCoinCount');
     if (coinEl) {
-        coinEl.textContent = String(idiomQuestState.coins);
+        coinEl.textContent = idiomQuestState.coins.toLocaleString();
     }
 }
 
@@ -100,6 +100,7 @@ function initIdiomQuestMenu() {
 
     const playBtn = document.getElementById('idiomQuestPlayBtn');
     const iqBtn = document.getElementById('idiomQuestIqBtn');
+    const addCoinsBtn = document.getElementById('idiomQuestAddCoinsBtn');
     const settingsBtn = document.getElementById('idiomQuestSettingsBtn');
     const statsBtn = document.getElementById('idiomQuestStatsBtn');
     const giftBtn = document.getElementById('idiomQuestGiftBtn');
@@ -114,6 +115,12 @@ function initIdiomQuestMenu() {
     if (iqBtn) {
         iqBtn.addEventListener('click', () => {
             console.log('idiomQuest: IQ Challenge clicked (not connected yet)');
+        });
+    }
+
+    if (addCoinsBtn) {
+        addCoinsBtn.addEventListener('click', () => {
+            console.log('idiomQuest: Add Coins (+) clicked (not connected yet)');
         });
     }
 
