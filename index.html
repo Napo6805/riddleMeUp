@@ -107,34 +107,24 @@
         /* SHARED TITLE ARRANGEMENT */
         .idiomquest-title-stack {
             position: absolute;
-            top: 33.4%;
+            top: 24%;
             left: 50%;
             transform: translateX(-50%);
-            width: 92%;
-            max-width: 560px;
+            width: 96%;
+            max-width: 920px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: clamp(4px, 1vw, 10px);
+            justify-content: center;
             text-align: center;
+            pointer-events: none;
         }
 
-        .idiomquest-title-line {
+        .idiomquest-title-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
             display: block;
-            font-weight: 900;
-            line-height: 1.06;
-        }
-
-        .idiomquest-title-line--top {
-            font-size: clamp(2.15rem, 6vw, 4.25rem);
-            letter-spacing: 0.24em;
-            text-indent: 0.24em;
-        }
-
-        .idiomquest-title-line--bottom {
-            font-size: clamp(2.25rem, 6.3vw, 4.45rem);
-            letter-spacing: 0.2em;
-            text-indent: 0.2em;
         }
 
         .idiomquest-loading-controls {
@@ -328,14 +318,6 @@
             width: 62%;
             height: 62%;
             fill: #fff;
-        }
-
-        /* GAME TITLE */
-        .idiomquest-home-title {
-            color: #0751a4;
-            text-shadow:
-                0 2px 2px rgba(255, 255, 255, 0.65),
-                0 4px 8px rgba(32, 91, 154, 0.12);
         }
 
         /* PLAY BUTTON */
@@ -533,12 +515,10 @@
             .idiomquest-bottom-icons { width: 57%; }
             .idiomquest-play-btn { width: 58%; }
             .idiomquest-iq-btn { width: 58%; font-size: clamp(0.84rem, 3.4vw, 1rem); }
-            .idiomquest-title-line--top { font-size: clamp(1.9rem, 7.6vw, 2.35rem); }
-            .idiomquest-title-line--bottom { font-size: clamp(2rem, 8vw, 2.5rem); }
         }
 
         @media (max-height: 650px) {
-            .idiomquest-title-stack { top: 28%; }
+            .idiomquest-title-stack { top: 20%; }
             .idiomquest-play-btn { top: 58.5%; }
             .idiomquest-iq-btn { top: 69.5%; }
             .idiomquest-bottom-icons { top: 81%; }
@@ -557,9 +537,8 @@
 
         <!-- LOADING SCREEN -->
         <div class="idiomquest-loading-layer" id="idiomQuestLoadingLayer">
-            <div class="idiomquest-title-stack idiomquest-home-title" id="idiomQuestLoadingTitle">
-                <span class="idiomquest-title-line idiomquest-title-line--top">IDIOM</span>
-                <span class="idiomquest-title-line idiomquest-title-line--bottom">QUEST</span>
+            <div class="idiomquest-title-stack" id="idiomQuestLoadingTitle">
+                <img src="./assets/title.webp" alt="RiddleMeUp" class="idiomquest-title-img">
             </div>
             <div class="idiomquest-loading-controls">
                 <div class="idiomquest-loading-text" id="idiomQuestLoadingText">Loading...</div>
@@ -589,9 +568,8 @@
                 </button>
             </div>
 
-            <div class="idiomquest-title-stack idiomquest-home-title" id="idiomQuestHomeTitle">
-                <span class="idiomquest-title-line idiomquest-title-line--top">IDIOM</span>
-                <span class="idiomquest-title-line idiomquest-title-line--bottom">QUEST</span>
+            <div class="idiomquest-title-stack" id="idiomQuestHomeTitle">
+                <img src="./assets/title.webp" alt="RiddleMeUp" class="idiomquest-title-img">
             </div>
 
             <button type="button" class="idiomquest-play-btn" id="idiomQuestPlayBtn">
